@@ -1,0 +1,56 @@
+# Core scientific computing
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+statsmodels>=0.14
+patsy>=0.5
+
+# Visualization
+matplotlib>=3.7
+
+# Utilities
+holidays>=0.35
+pydantic>=2.0
+pydantic-settings>=2.0
+typer>=0.9
+joblib>=1.3
+tqdm>=4.65
+pyyaml>=6.0
+pyarrow>=12.0
+
+# ML/optimization
+shap>=0.42
+optuna>=3.3
+lightgbm>=4.0
+
+# Deep learning - PyTorch
+torch>=2.0
+pytorch-lightning>=2.0
+
+# Deep learning - JAX/Flax
+jax[cpu]>=0.4
+flax>=0.7
+optax>=0.1
+chex>=0.1
+
+# Gaussian Processes
+gpytorch>=1.11
+
+# Metrics
+properscoring>=0.1
+
+# Data
+kaggle>=1.5
+
+# Development
+pytest>=7.4
+pytest-cov>=4.1
+hypothesis>=6.82
+black>=23.7
+isort>=5.12
+ruff>=0.0.280
+pre-commit>=3.3
+ipykernel>=6.25
+jupyter>=1.0
+

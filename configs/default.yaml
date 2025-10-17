@@ -1,0 +1,67 @@
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  reports: reports
+
+data:
+  tz: Asia/Shanghai
+  station_filter: null    # or list of stations
+  exceedance_threshold: 35        # μg/m³
+  valid_start: "2014-01-01 00:00"
+  test_start:  "2015-01-01 00:00"
+
+features:
+  lags: [1, 2, 3, 6, 12, 24, 48, 72]
+  roll_mean: [3, 6, 12, 24]
+  roll_std: [6, 12, 24]
+  calendar:
+    hour: true
+    dow: true
+    month: true
+    holiday: true
+  weather_cols: [TEMP, PRES, DEWP, WSPM, wd_sin, wd_cos]
+
+models:
+  lr:
+    penalty: l2
+    C: 1.0
+    class_weight: balanced
+  gp:
+    kernel: "RBF+White"
+    length_scale_init: 24.0
+    alpha: 1e-4
+    max_train: 12000       # subsample cap
+  torch:
+    arch: "TCN"            # or "LSTM", "MLP"
+    hidden: [128, 128]
+    dropout: 0.1
+    horizons: 24
+    quantiles: [0.1, 0.5, 0.9]
+    batch_size: 256
+    epochs: 50
+    lr: 3e-3
+    scheduler: "cosine"
+  jax:
+    arch: "MLP"
+    hidden: [128, 64]
+    lr: 3e-3
+    epochs: 30
+    seed: 42
+
+calibration:
+  classifier: "isotonic"   # or "platt"
+  regression: "temp_scaling"
+
+backtest:
+  step_hours: 24
+  max_horizon: 24
+  windows: "rolling"
+
+plots:
+  dpi: 160
+  width: 10
+  height: 4
+
+seed: 42
+
